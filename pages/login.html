@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="../assets/icon/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../style/config.css">
+    <link rel="stylesheet" href="../style/forms.css">
+    <title>Login - Quickhelp</title>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <a href="../index.html">
+            </a>
+        </div>
+        <button type="button" id="tema">
+            <img src="../assets/icon/sol-vermelho.png" alt="Tema escuro">
+        </button>
+    </header>
+    <div class="bg"></div>
+    <main>
+        <img src="../assets/img/img-login.png" alt="Mulher caminhando com sacolas">
+        <form id="login-form">
+            <article>
+                <p class="title">Bem vindo de volta!</p>
+                <p>O que você precisa já está aqui</p>
+            </article>
+            <div class="input">
+                <input type="email" name="email" id="email" placeholder="E-Mail">
+            </div>
+            <div class="input">
+                <input type="password" name="password" id="password" placeholder="Senha">
+                <button type="button" id="btn-pass">
+                    <img src="../assets/icon/mostrar.png" alt="Mostrar senha">
+                </button>
+            </div>
+            <div>
+                <p>Ainda não possui conta?</p>
+                <a href="opcoes_cadastro.html">Cadastre-se</a>
+            </div>
+            <button type="submit">Acessar</button>
+            <div id="login-feedback"></div>
+        </form>
+    </main>
+    <script src="../script/tema.js"></script>
+    <script src="../script/pass.js"></script>
+    <script src="../script/app.js"></script>
+    <script>QuickHelpApp.initLogin();</script>
+</body>
+</html>

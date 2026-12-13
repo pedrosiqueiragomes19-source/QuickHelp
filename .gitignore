@@ -25,3 +25,8 @@ Thumbs.db
 quickhelp-api/vendor/
 quickhelp-api/.env
 quickhelp-api/storage/logs/
+
+quickhelp-api/cleanup.php
+quickhelp-api/setup_db.php
+quickhelp-api/test_delete.php
+quickhelp-api/composer.phar

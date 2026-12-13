@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="../assets/icon/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../style/config.css">
+    <link rel="stylesheet" href="../style/adicionar_contato.css">
+    <link rel="stylesheet" href="../style/sidebar.css">
+    <title>Adicionar contato - Quickhelp</title>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <a href="../index.html">
+                    <img src="../assets/icon/logo-branca.png" alt="logo Quickhelp">
+                </a>
+            </div>
+            <nav>
+                <a href="usuario.html">Inicio</a>
+                <a href="informacoes.html">Informações</a>
+                <a href="">Configurações</a>
+                <a href="">Ajuda</a>
+                <a href="../index.html" id="logout-btn">
+                    <button>Sair</button>
+                </a>
+                <button type="button" id="tema">
+                    <img src="../assets/icon/sol-branco.png" alt="Tema escuro">
+                </button>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <div class="user-info">
+                    <input type="text" class="search-box" placeholder="Buscar...">
+                    <div class="user-profile">
+                        <div class="avatar" id="user-avatar">U</div>
+                        <span id="user-name">Usuário</span>
+                        <span>▼</span>
+                    </div>
+                </div>
+            </div>
+
+            <form id="contact-add-form" style="max-width: 58%">
+                <p class="title"><b>Adicionar contato</b></p>
+                <div class="input">
+                    <input type="text" name="name" id="name" placeholder="Nome">
+                </div>
+                <div class="input">
+                    <input type="tel" name="phone" id="phone" placeholder="Telefone">
+                </div>
+                <div class="info">
+                    <button type="submit">Enviar</button>
+                </div>
+                <div id="contact-add-feedback"></div>
+            </form>
+        </div>
+    </div>
+    <script src="../script/tema.js"></script>
+    <script src="../script/app.js"></script>
+    <script>QuickHelpApp.initAdicionarContato();</script>
+</body>
+
+</html>

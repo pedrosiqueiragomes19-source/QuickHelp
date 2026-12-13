@@ -1,14 +1,5 @@
-<?php
-session_start();
-
-if (!isset($_SESSION)) {
-    header("Location: login.php");
-    exit();
-}
-?>
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
@@ -25,16 +16,16 @@ if (!isset($_SESSION)) {
         <!-- Sidebar -->
         <div class="sidebar">
             <div class="logo">
-                <a href="../index.php">
+                <a href="../index.html">
                     <img src="../assets/icon/logo-branca.png" alt="logo Quickhelp">
                 </a>
             </div>
             <nav>
-                <a href="usuario.php">Inicio</a>
-                <a href="informacoes.php">Informações</a>
+                <a href="usuario.html">Inicio</a>
+                <a href="informacoes.html">Informações</a>
                 <a href="">Configurações</a>
                 <a href="">Ajuda</a>
-                <a href="../index.php">
+                <a href="../index.html" id="logout-btn">
                     <button>Sair</button>
                 </a>
                 <button type="button" id="tema">
@@ -49,30 +40,14 @@ if (!isset($_SESSION)) {
                 <div class="user-info">
                     <input type="text" class="search-box" placeholder="Buscar...">
                     <div class="user-profile">
-                        <div class="avatar"><?php echo substr($_SESSION['user_name'], 0, 1); ?></div>
-                        <span><?php echo $_SESSION['user_name']; ?></span>
+                        <div class="avatar" id="user-avatar">U</div>
+                        <span id="user-name">Usuário</span>
                         <span>▼</span>
                     </div>
                 </div>
             </div>
             <article>
-                <?php
-                include '../config/config.php';
-
-                if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-                    $insert_sos = "INSERT INTO sos (id_user) VALUES (?)";
-                    $stmt = $conn->prepare($insert_sos);
-                    $stmt->bind_param("i", $_SESSION['user_id']);
-                    if ($stmt->execute()) {
-                        echo "<script>
-                            alert('Emergência acionada! A ajuda está a caminho.');
-                        </script>";
-                    } else {
-                        echo "<p>Erro ao acionar o SOS: " . $stmt->error . "</p>";
-                    }
-                }
-                ?>
-                <form method="post">
+                <form id="sos-form">
                     <button type="submit">clique aqui</button>
                 </form>
                 <p>Em caso de emergência</p>
@@ -80,7 +55,7 @@ if (!isset($_SESSION)) {
             <!-- segunda section -->
             <section class="section2">
                 <div class="cards">
-                    <a href="informacoes.php">
+                    <a href="informacoes.html">
                         <div>
                             <p class="subtitle">Contatos de Emergência</p>
                             <p>Clique aqui para ter acesso aos seus contatos de emergência</p>
@@ -96,26 +71,12 @@ if (!isset($_SESSION)) {
                     </div>
                 </div>
             </section>
-            <?php
-            $select_sos = "SELECT * FROM sos WHERE id_user = ?";
-            $stmt = $conn->prepare($select_sos);
-            $stmt->bind_param("i", $_SESSION['user_id']);
-            $stmt->execute();
-            $result = $stmt->get_result();
-            if ($result->num_rows > 0) {
-                echo "<div style='display:flex; gap:10px; flex-direction:column'><p class='subtitle'>Contatos de Emergência Acionados</p><ul>";
-                while ($row = $result->fetch_assoc()) {
-                    echo "<li>SOS acionado em: " . $row['date_sos'] . "</li>";
-                }
-                echo "</ul></div>";
-            } else {
-                echo "<p>Nenhum SOS acionado recentemente.</p>";
-            }
-            ?>
+            <div id="sos-list"></div>
         </div>
     </div>
-    <script src="../script/dashboard.js"></script>
     <script src="../script/tema.js"></script>
+    <script src="../script/app.js"></script>
+    <script>QuickHelpApp.initUsuario();</script>
 </body>
 
 </html>

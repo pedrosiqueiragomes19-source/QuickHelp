@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="../assets/icon/favicon.png" type="image/x-icon">
+  <title>Dashboard Backoffice - Quickhelp</title>
+
+  <!-- CSS externo -->
+  <link rel="stylesheet" href="../style/config.css">
+  <link rel="stylesheet" href="../style/sidebar.css">
+  <link rel="stylesheet" href="../style/dashboard.css">
+</head>
+
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="logo">
+        <a href="../index.html">
+          <img src="../assets/icon/logo-branca.png" alt="logo Quickhelp">
+        </a>
+      </div>
+      <nav>
+        <a href="dashboard.html">Inicio</a>
+        <a href="">Informações</a>
+        <a href="">Configurações</a>
+        <a href="">Ajuda</a>
+        <a href="../index.html" id="logout-btn">
+          <button>Sair</button>
+        </a>
+        <button type="button" id="tema">
+          <img src="../assets/icon/sol-branco.png" alt="Tema escuro">
+        </button>
+      </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <div class="header">
+        <div class="user-info">
+          <input type="text" class="search-box" placeholder="Buscar...">
+          <div class="user-profile">
+            <div class="avatar" id="user-avatar">B</div>
+            <span id="user-name">Backoffice</span>
+            <span>▼</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mensagens">
+        <div class="card-title">Mensagens</div>
+        <style>
+          .mensagem-user { font-weight: bold; }
+          .mensagem-text { color: #666; }
+          .mensagem-date { font-size: 12px; color: #999; }
+        </style>
+        <div id="messages-list"></div>
+      </div>
+
+      <div class="dashboard-grid">
+        <!-- Ocorrências -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Ocorrências</div>
+            <a href="#" class="view-link">Visualizar</a>
+          </div>
+          <div class="metric-label">Ocorrências do mês</div>
+          <div class="chart-container"><canvas id="occurrencesChart"></canvas></div>
+        </div>
+
+        <!-- Atendimentos -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Atendimentos</div>
+            <a href="#" class="view-link">Visualizar</a>
+          </div>
+          <div class="metric-label">Resumo operacional</div>
+          <div class="chart-container"><canvas id="attendanceChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="bottom-grid">
+        <!-- Localização -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Localização & Distribuição</div>
+            <a href="#" class="view-link">Visualizar</a>
+          </div>
+          <div class="chart-container" style="height: 300px;">
+            <canvas id="locationChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Reincidência -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Reincidência</div>
+          </div>
+          <div class="table-container" id="reincidencia-list"></div>
+        </div>
+
+        <!-- Desempenho -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Desempenho Operacional</div>
+            <a href="#" class="view-link">Visualizar</a>
+          </div>
+          <div class="metric-value">2,568</div>
+          <div class="metric-label">Últimos 6 meses</div>
+          <div class="chart-container"><canvas id="performanceChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="../script/dashboard.js"></script>
+  <script src="../script/tema.js"></script>
+  <script src="../script/app.js"></script>
+  <script>QuickHelpApp.initDashboard();</script>
+</body>
+
+</html>

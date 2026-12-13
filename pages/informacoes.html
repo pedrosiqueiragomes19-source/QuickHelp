@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="../assets/icon/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="../style/config.css">
+    <link rel="stylesheet" href="../style/informacoes.css">
+    <link rel="stylesheet" href="../style/sidebar.css">
+    <title>Informações - Quickhelp</title>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <a href="../index.html">
+                    <img src="../assets/icon/logo-branca.png" alt="logo Quickhelp">
+                </a>
+            </div>
+            <nav>
+                <a href="usuario.html">Inicio</a>
+                <a href="informacoes.html">Informações</a>
+                <a href="">Configurações</a>
+                <a href="">Ajuda</a>
+                <a href="../index.html" id="logout-btn">
+                    <button>Sair</button>
+                </a>
+                <button type="button" id="tema">
+                    <img src="../assets/icon/sol-branco.png" alt="Tema escuro">
+                </button>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <div class="user-info">
+                    <input type="text" class="search-box" placeholder="Buscar...">
+                    <div class="user-profile">
+                        <div class="avatar" id="user-avatar">U</div>
+                        <span id="user-name">Usuário</span>
+                        <span>▼</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contatos">
+                <div class="card-title">Contatos de Emergência</div>
+                <div id="contacts-list"></div>
+                <a href="adicionar_contato.html" style="color: var(--main-purple);">+ Adicione um contato</a>
+            </div>
+
+            <div class="enderecos">
+                <div class="card-title">Endereços</div>
+                <div id="addresses-list"></div>
+                <a href="adicionar_endereco.html" style="color: var(--main-purple);">+ Adicione um endereço</a>
+            </div>
+        </div>
+    </div>
+    <script src="../script/tema.js"></script>
+    <script src="../script/app.js"></script>
+    <script>QuickHelpApp.initInformacoes();</script>
+</body>
+
+</html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
@@ -15,7 +15,7 @@
 <body>
     <!-- header -->
     <header>
-        <a href="index.php" class="logo">
+        <a href="index.html" class="logo">
             <img src="assets/icon/logo-vermelha.png" alt="logo Quickhelp">
         </a>
         <button type="button" id="menu">
@@ -24,13 +24,13 @@
         <nav>
             <ul>
                 <li>
-                    <a href="">Backoffice</a>
+                    <a href="pages/backoffice_cadastro.html">Backoffice</a>
                 </li>
                 <li>
-                    <a href="">Empresas</a>
+                    <a href="#vantagens">Empresas</a>
                 </li>
                 <li>
-                    <a href="">Quem somos</a>
+                    <a href="#sobre">Quem somos</a>
                 </li>
                 <li>
                     <a href="#contact">Fale conosco</a>
@@ -38,10 +38,10 @@
             </ul>
             <ul class="acesso">
                 <li>
-                    <a href="pages/opcoes_cadastro.php">Criar conta</a>
+                    <a href="pages/opcoes_cadastro.html">Criar conta</a>
                 </li>
                 <li>
-                    <a href="pages/login.php">
+                    <a href="pages/login.html">
                         <button>Entrar</button>
                     </a>
                 </li>
@@ -64,14 +64,14 @@
         </div>
     </article>
     <!-- primeira section -->
-    <section class="section1">
+    <section class="section1" id="sobre">
         <article>
             <img src="assets/img/boia.png" alt="Boia">
             <div>
                 <p class="title">O que você <b>precisa</b>, chega até você!</p>
                 <p>Seja uma refeição quentinha ou aquele apoio imediato, estamos sempre prontos para entregar o que faz
                     diferença na sua vida.</p>
-                <a href="">
+                <a href="pages/opcoes_cadastro.html">
                     <button>Saiba mais</button>
                 </a>
             </div>
@@ -82,7 +82,7 @@
                 <p class="title">Aqui você <b>encontra</b> o que procura</p>
                 <p>Variedade, rapidez e confiança em cada entrega. Porque toda escolha merece chegar até você de forma
                     segura.</p>
-                <a href="">
+                <a href="pages/opcoes_cadastro.html">
                     <button>Saiba mais</button>
                 </a>
             </div>
@@ -108,7 +108,7 @@
                 </div>
             </div>
         </article>
-        <form method="post" style="max-width: 58%">
+        <form id="contact-form" style="max-width: 58%">
             <p class="title"><b>Diga algo</b></p>
             <div class="input">
                 <input type="text" name="name" id="name" placeholder="Nome">
@@ -122,32 +122,12 @@
             </div>
             <div class="info">
                 <button type="submit">Enviar</button>
-                <!--envio das mensagens para o banco-->
-                <?php
-                if ($_SERVER["REQUEST_METHOD"] == "POST") {
-                    include "config/config.php";
-
-                    $name = $_POST["name"];
-                    $email = $_POST["email"];
-                    $message = $_POST["message"];
-
-                    if ($name == "" || $email == "" || $message == "") {
-                        echo "<p style='color: var(--main-color)'>Preencha todos os campos!</p>";
-                    }else{
-                        $insert = "INSERT INTO message (name_message, email_message, message_message) VALUES ('$name', '$email', '$message')";
-                        $stmt = $conn->prepare($insert);
-                        if ($stmt->execute()) {
-                            echo "<p style='color: #16a34a'>Mensagem enviada com sucesso!</p>";
-                        }
-                    }
-                }
-                ?>
+                <div id="contact-feedback"></div>
             </div>
         </form>
-
     </section>
     <!-- segunda section -->
-    <section class="section2">
+    <section class="section2" id="vantagens">
         <p class="title">Aproveite todas as <b>vantagens</b> de <b>estar com o Quickhelp</b></p>
         <div class="cards">
             <div>
@@ -167,7 +147,7 @@
     <!-- footer -->
     <footer>
         <div class="info">
-            <a href="index.php" class="logo">
+            <a href="index.html" class="logo">
                 <img src="assets/icon/logo-branca.png" alt="logo Quickhelp">
             </a>
             <div>
@@ -176,16 +156,16 @@
                         <u>Quickhelp</u>
                     </li>
                     <li>
-                        <a href="">Backoffice</a>
+                        <a href="pages/backoffice_cadastro.html">Backoffice</a>
                     </li>
                     <li>
-                        <a href="">Empresas</a>
+                        <a href="#vantagens">Empresas</a>
                     </li>
                     <li>
-                        <a href="">Quem somos</a>
+                        <a href="#sobre">Quem somos</a>
                     </li>
                     <li>
-                        <a href="">Fale conosco</a>
+                        <a href="#contact">Fale conosco</a>
                     </li>
                 </ul>
                 <ul>
@@ -194,22 +174,22 @@
                     </li>
                     <div>
                         <li>
-                            <a href="">
+                            <a href="#contact">
                                 <img src="assets/icon/facebook.png" alt="">
                             </a>
                         </li>
                         <li>
-                            <a href="">
+                            <a href="#contact">
                                 <img src="assets/icon/twitter.png" alt="">
                             </a>
                         </li>
                         <li>
-                            <a href="">
+                            <a href="#contact">
                                 <img src="assets/icon/youtube.png" alt="">
                             </a>
                         </li>
                         <li>
-                            <a href="">
+                            <a href="#contact">
                                 <img src="assets/icon/instagram.png" alt="">
                             </a>
                         </li>
@@ -221,6 +201,8 @@
     </footer>
     <script src="script/header.js"></script>
     <script src="script/home.js"></script>
+    <script src="script/app.js"></script>
+    <script>QuickHelpApp.initHome();</script>
 </body>
 
 </html>
